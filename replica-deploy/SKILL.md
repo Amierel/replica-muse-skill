@@ -2,8 +2,8 @@
 name: replica-deploy
 description: >-
   Merilis clone ke produksi: preflight (tes, parity, sweep, listing),
-  penyiapan produksi, DNS untuk domain Amir, dan rilis setelah Amir
-  bilang jalan. Dipakai setelah replica-launch, atau saat Amir bilang
+  penyiapan produksi, DNS untuk domainmu, dan rilis setelah pengguna
+  bilang jalan. Dipakai setelah replica-launch, atau saat kamu bilang
   "rilis aplikasinya", "deploy ke domain saya", atau "siapkan produksi".
 ---
 
@@ -13,10 +13,10 @@ Membaca `replica/diff.md`, `replica/test-plan.md`, `replica/bug-report.md`,
 hasil sweep dari replica-brand, dan listing dari replica-launch. Menulis
 `replica/deploy-log.md`.
 
-**Cara kerja di Muse:** skill ini dijalankan oleh divisi Coding (Kaseki).
-Amir memberi perintah ke Senku, Senku mendelegasikan ke Kaseki, Kaseki
-melapor ke Senku, Senku melakukan QC, lalu Senku melapor ke Amir.
-Rilis hanya terjadi setelah Amir bilang jalan — skill ini tidak pernah
+**Cara kerja di Muse:** Muse menjalankan skill ini saat kamu memintanya.
+Kamu memberi perintah, Muse mengerjakan, lalu kamu memeriksa hasilnya
+sebelum lanjut ke skill berikutnya.
+Rilis hanya terjadi setelah pengguna bilang jalan — skill ini tidak pernah
 merilis sendiri.
 
 ## Aturan
@@ -29,8 +29,8 @@ merilis sendiri.
   tersisa di codebase.
 - **Listing harus lolos lint.** Listing toko yang belum lolos tidak boleh
   dikirim.
-- **Rilis adalah keputusan Amir.** Skill ini menyiapkan segalanya dan
-  meminta persetujuan. Kalau Amir belum bilang jalan, berhenti di
+- **Rilis adalah keputusan pengguna.** Skill ini menyiapkan segalanya dan
+  meminta persetujuan. Kalau pengguna belum bilang jalan, berhenti di
   preflight dan laporkan kesiapannya.
 - **Bisa rollback.** Sebelum rilis, tulis cara kembali ke versi sebelumnya
   bila rilis bermasalah.
@@ -45,11 +45,11 @@ dan catat hasilnya:
 3. Skor parity memenuhi ambang yang disepakati (must-have selesai semua).
 4. Sweep bersih.
 5. Listing lolos lint.
-6. Harga final sudah disetujui Amir.
+6. Harga final sudah disetujui pengguna.
 7. Cara rollback sudah ditulis.
 
-Kalau ada yang gagal, berhenti, laporkan ke Senku, dan serahkan perbaikan
-ke divisi yang bersangkutan. Jangan lanjut ke langkah 2.
+Kalau ada yang gagal, berhenti, laporkan ke pengguna, catat perbaikannya,
+dan perbaiki sebelum lanjut ke langkah 2.
 
 ## Langkah 2: siapkan produksi
 
@@ -60,12 +60,12 @@ produksi dengan data test.
 
 ## Langkah 3: DNS dan domain
 
-Berikan Amir DNS record yang harus dipasang untuk domainnya (tipe record,
+Berikan pengguna DNS record yang harus dipasang untuk domainnya (tipe record,
 nama, dan nilai), beserta cara memeriksanya. Jangan mengubah DNS sendiri
-— DNS adalah bagian Amir, kecuali Amir meminta Senku melakukannya dan
+— DNS adalah bagian pengguna, kecuali pengguna meminta Muse melakukannya dan
 memberi akses.
 
-## Langkah 4: rilis (hanya setelah Amir bilang jalan)
+## Langkah 4: rilis (hanya setelah pengguna bilang jalan)
 
 Rilis ke produksi, lalu verifikasi: halaman utama terbuka, login jalan,
 alur inti selesai, pembayaran (bila ada) jalan dalam mode live dengan
@@ -75,7 +75,7 @@ transaksi kecil. Catat waktu rilis dan versi yang dirilis di
 ## Langkah 5: setelah rilis
 
 Pantau 24 jam pertama: error, keluhan pengguna pertama, dan metrik dasar.
-Catat temuan di deploy log dan laporkan ke Senku. Kalau ada bug S1,
+Catat temuan di deploy log dan laporkan ke pengguna. Kalau ada bug S1,
 lakukan rollback sesuai rencana dan laporkan segera.
 
 ## Output
@@ -83,6 +83,6 @@ lakukan rollback sesuai rencana dan laporkan segera.
 `replica/deploy-log.md` (hasil preflight, waktu rilis, versi, hasil
 verifikasi, rencana rollback) dan ringkasan kesiapan atau keberhasilan
 rilis. Ini skill terakhir dalam alur — setelah ini, perawatan dan
-pengembangan lanjutan kembali ke perintah biasa Amir ke Senku.
+pengembangan lanjutan kembali ke perintah biasa pengguna ke Muse.
 
-Laporkan hasil ke Senku untuk QC, dan rilis hanya setelah Amir menyetujui.
+Laporkan hasil ke pengguna untuk diperiksa, dan rilis hanya setelah pengguna menyetujui.
