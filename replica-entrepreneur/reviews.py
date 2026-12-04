@@ -4,7 +4,15 @@
 Membaca reviews.csv (kolom: source,url,date,rating,text) dan themes.json
 (daftar tema beserta kata kunci). Baris tanpa URL dibuang — setiap
 kutipan yang dilaporkan harus bisa ditautkan ke sumbernya. Rating
-rendah diberi bobot lebih, begitu juga review yang lebih baru.
+rendah diberi bobot lebih, begitu juga review yang lebih baru. Rating
+kosong/0 diberi bobot netral 1.0.
+
+Sentimen: baris yang mengandung kata positif (membantu, akurat,
+efektif, presisi, terbukti, dan sejenisnya) dan tidak cocok dengan tema
+keluhan mana pun dilaporkan sebagai pujian, bukan keluhan. Kata negasi
+("tidak bisa", "gagal") dalam kalimat yang juga memuji — mis. pujian
+untuk fitur anti-curang "tidak bisa berpindah tab" — tidak dihitung
+sebagai keluhan, tapi barisnya ditandai untuk ditinjau manual.
 
 Keluar dengan kode 0 bila berhasil. Hanya memakai Python standard
 library dan tidak menyentuh network.
@@ -24,9 +32,84 @@ from pathlib import Path
 
 RATING_WEIGHTS = ((2, 2.0), (3, 1.5), (5, 1.0))
 
+# Kata yang menandai pujian. Baris yang mengandung kata ini dan tidak
+# mengandung kata keluhan apa pun dikelompokkan sebagai pujian, bukan
+# keluhan (lihat is_praise). Daftar ini sengaja pendek dan eksplisit:
+# kata baru ditambah hanya setelah terlihat di review nyata.
+POSITIVE_WORDS = (
+    "membantu",
+    "akurat",
+    "efektif",
+    "presisi",
+    "terbukti",
+    "bagus",
+    "cepat",
+    "mudah",
+    "puas",
+)
+
+# Kata keluhan generik (Bahasa Indonesia + Inggris). Dipakai untuk
+# membedakan pujian dari keluhan — kata kunci tema di themes.json bisa
+# saja berupa kata topik netral ("soal", "format", "cetak"), jadi tema
+# saja tidak cukup untuk memutuskan suatu baris itu keluhan.
+COMPLAINT_WORDS = (
+    "mahal",
+    "expensive",
+    "lambat",
+    "lemot",
+    "slow",
+    "lag",
+    "loading",
+    "error",
+    "bug",
+    "crash",
+    "gagal",
+    "tidak bisa",
+    "tidak dapat",
+    "rusak",
+    "fail",
+    "bingung",
+    "ribet",
+    "sulit",
+    "complicated",
+    "confusing",
+    "jelek",
+    "buruk",
+    "kecewa",
+    "mengecewakan",
+    "kurang",
+    "tidak ada",
+    "missing",
+    "tidak dibalas",
+)
+
+# Kata kunci negasi. Bila muncul dalam kalimat yang juga mengandung kata
+# positif (mis. pujian untuk fitur anti-curang), kecocokan itu diabaikan
+# untuk tema keluhan dan barisnya ditandai untuk ditinjau manual.
+NEGATION_KEYWORDS = ("tidak bisa", "gagal", "tidak dapat", "tak bisa")
+
+# Frasa pujian anti-curang yang mengandung kata negasi. Frasa-frasa ini
+# tidak pernah dihitung sebagai keluhan, apa pun temanya.
+NEGATION_EXCEPTIONS = (
+    "tidak bisa berpindah tab",
+    "tidak bisa pindah tab",
+    "tidak bisa beralih tab",
+    "tidak bisa buka tab lain",
+    "tidak bisa membuka tab lain",
+    "tidak bisa menyontek",
+    "tidak bisa curang",
+)
+
 
 def rating_weight(rating):
-    """Bobot berdasarkan rating: 1-2 = 2.0, 3 = 1.5, 4-5 = 1.0."""
+    """Bobot berdasarkan rating: 1-2 = 2.0, 3 = 1.5, 4-5 = 1.0.
+
+    Rating kosong/0 (tidak ada rating, mis. testimoni tanpa bintang)
+    diberi bobot netral 1.0 — bukan 2.0. Baris tanpa rating tidak boleh
+    diperlakukan sebagai keluhan berat.
+    """
+    if not rating:
+        return 1.0
     for limit, weight in RATING_WEIGHTS:
         if rating <= limit:
             return weight
@@ -105,13 +188,99 @@ def load_reviews(path):
     return kept, dropped
 
 
+def _word_in(text, word):
+    """Benar bila kata/frasa muncul di teks.
+
+    Kata pendek (<= 4 huruf, mis. "lag", "bug") dicocokkan sebagai kata
+    utuh, supaya tidak salah kena di dalam kata lain ("lag" di "lagi",
+    "bug" di "bugil"). Kata yang lebih panjang dicocokkan sebagai
+    substring, supaya imbuhan Indonesia tetap kena ("harga" di
+    "harganya").
+    """
+    import re
+
+    if len(word) <= 4:
+        return re.search(r"\b" + re.escape(word) + r"\b", text) is not None
+    return word in text
+
+
+def _split_sentences(text):
+    """Pecah teks menjadi kalimat (pemisah . ! ?), huruf kecil semua."""
+    import re
+
+    return [part.strip() for part in re.split(r"[.!?]+", text.lower()) if part.strip()]
+
+
+def match_text(review_text):
+    """Teks yang dipakai untuk pencocokan tema keluhan.
+
+    Kalimat yang mengandung kata negasi sekaligus kata positif
+    (mis. "Siswa tidak bisa berpindah tab saat ujian" — pujian untuk
+    fitur anti-curang) dikeluarkan dari pencocokan, karena kata
+    negasinya bukan keluhan. Frasa dalam NEGATION_EXCEPTIONS juga
+    dikeluarkan. Teks aslinya tetap disimpan untuk kutipan.
+    """
+    sentences = []
+    for sentence in _split_sentences(review_text):
+        if any(phrase in sentence for phrase in NEGATION_EXCEPTIONS):
+            continue
+        if any(_word_in(sentence, word) for word in NEGATION_KEYWORDS) and any(
+            _word_in(sentence, word) for word in POSITIVE_WORDS
+        ):
+            continue
+        sentences.append(sentence)
+    return " ".join(sentences)
+
+
+def has_negation_flag(review_text):
+    """Benar bila ada kata negasi dalam kalimat yang juga memuji.
+
+    Kecocokan seperti ini tidak dihitung sebagai keluhan, tapi barisnya
+    ditandai supaya dibaca manual — tool tidak bisa memastikan sendiri
+    apakah itu pujian atau keluhan terselubung.
+    """
+    lowered = review_text.lower()
+    if any(phrase in lowered for phrase in NEGATION_EXCEPTIONS):
+        return True
+    for sentence in _split_sentences(review_text):
+        if any(_word_in(sentence, word) for word in NEGATION_KEYWORDS) and any(
+            _word_in(sentence, word) for word in POSITIVE_WORDS
+        ):
+            return True
+    return False
+
+
+def is_praise(review_text, text_for_match):
+    """Benar bila baris ini pujian, bukan keluhan.
+
+    Syaratnya: mengandung kata positif dan tidak mengandung kata
+    keluhan apa pun (setelah kalimat negasi-pujian dikeluarkan dari
+    pencocokan). Kata kunci tema tidak dipakai di sini, karena tema
+    bisa berisi kata topik netral ("soal", "format") yang juga muncul
+    di pujian. Baris campuran ("Membantu tapi sering error") tetap
+    dihitung keluhan karena mengandung kata keluhan.
+    """
+    lowered = review_text.lower()
+    has_positive = any(_word_in(lowered, word) for word in POSITIVE_WORDS)
+    has_complaint = any(_word_in(text_for_match, word) for word in COMPLAINT_WORDS)
+    return has_positive and not has_complaint
+
+
 def analyse(reviews, themes):
-    """Kelompokkan review ke tema, hitung bobot dan tandai tema tipis."""
+    """Kelompokkan review ke tema, hitung bobot dan tandai tema tipis.
+
+    Mengembalikan (ranked, unmatched_low, praise, negation_flagged):
+    ranked = tema keluhan terurut, unmatched_low = rating rendah tanpa
+    tema, praise = baris pujian (bukan keluhan), negation_flagged =
+    baris dengan kecocokan negasi yang perlu ditinjau manual.
+    """
     newest = max(
         (review["date"] for review in reviews if review["date"]), default=None
     )
     buckets = {name: [] for name, _ in themes}
     unmatched_low = []
+    praise = []
+    negation_flagged = []
     for review in reviews:
         weight = rating_weight(review["rating"])
         if (
@@ -121,13 +290,21 @@ def analyse(reviews, themes):
         ):
             weight *= 1.25
         review = dict(review, weight=weight)
-        lowered = review["text"].lower()
-        matched = False
-        for name, keywords in themes:
-            if any(word in lowered for word in keywords):
-                buckets[name].append(review)
-                matched = True
-        if not matched and review["rating"] <= 2:
+        text_for_match = match_text(review["text"])
+        theme_hits = [
+            name
+            for name, keywords in themes
+            if any(_word_in(text_for_match, word) for word in keywords)
+        ]
+        if has_negation_flag(review["text"]):
+            negation_flagged.append(review)
+        if is_praise(review["text"], text_for_match):
+            praise.append(review)
+            continue
+        for name in theme_hits:
+            buckets[name].append(review)
+        matched = bool(theme_hits)
+        if not matched and review["rating"] and review["rating"] <= 2:
             unmatched_low.append(review)
     ranked = []
     for name, items in buckets.items():
@@ -145,16 +322,24 @@ def analyse(reviews, themes):
             }
         )
     ranked.sort(key=lambda item: item["weight"], reverse=True)
-    return ranked, unmatched_low
+    return ranked, unmatched_low, praise, negation_flagged
 
 
-def render_markdown(total, dropped, ranked, unmatched_low):
+def render_markdown(total, dropped, ranked, unmatched_low, praise=None, negation_flagged=None):
     """Susun laporan markdown dari hasil analisis."""
+    praise = praise or []
+    negation_flagged = negation_flagged or []
     lines = ["# Feedback pengguna", ""]
     lines.append(
         f"Total review dibaca: {total} (dipakai {total - dropped}, "
         f"dibuang {dropped} karena tanpa URL atau tanpa teks)."
     )
+    if praise:
+        lines.append(
+            f"Dari yang dipakai, {len(praise)} baris adalah pujian, "
+            "bukan keluhan — tercantum terpisah di bawah, tidak masuk "
+            "tema keluhan."
+        )
     lines.append("")
     lines.append("## Tema keluhan (terurut)")
     lines.append("")
@@ -169,6 +354,35 @@ def render_markdown(total, dropped, ranked, unmatched_low):
         for quote in theme["quotes"]:
             lines.append(
                 f"> \"{quote['text']}\" — {quote['source']}, {quote['url']}"
+            )
+        lines.append("")
+    if praise:
+        lines.append("## Pujian (bukan keluhan)")
+        lines.append("")
+        lines.append(
+            "Baris-baris ini mengandung kata positif dan tidak cocok "
+            "dengan tema keluhan mana pun. Jangan dipakai sebagai bukti "
+            "keluhan."
+        )
+        lines.append("")
+        for review in praise[:10]:
+            lines.append(
+                f"- \"{review['text']}\" — {review['source']}, {review['url']}"
+            )
+        lines.append("")
+    if negation_flagged:
+        lines.append("## Cocok negasi — tinjau manual")
+        lines.append("")
+        lines.append(
+            "Baris-baris ini mengandung kata negasi (mis. \"tidak bisa\", "
+            "\"gagal\") dalam kalimat yang juga memuji. Tool mengabaikan "
+            "kecocokan itu untuk tema keluhan, tapi baca sendiri untuk "
+            "memastikan itu memang pujian, bukan keluhan terselubung."
+        )
+        lines.append("")
+        for review in negation_flagged[:10]:
+            lines.append(
+                f"- \"{review['text']}\" — {review['source']}, {review['url']}"
             )
         lines.append("")
     if unmatched_low:
@@ -203,8 +417,15 @@ def main(argv=None):
     if not reviews:
         print("reviews: tidak ada review yang bisa dipakai", file=sys.stderr)
         return 2
-    ranked, unmatched_low = analyse(reviews, themes)
-    report = render_markdown(len(reviews) + dropped, dropped, ranked, unmatched_low)
+    ranked, unmatched_low, praise, negation_flagged = analyse(reviews, themes)
+    report = render_markdown(
+        len(reviews) + dropped,
+        dropped,
+        ranked,
+        unmatched_low,
+        praise,
+        negation_flagged,
+    )
     if args.out:
         try:
             Path(args.out).write_text(report, encoding="utf-8")
