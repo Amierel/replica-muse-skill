@@ -4,8 +4,8 @@ description: >-
   Memetakan aplikasi yang mau dibuat ulang menjadi peta recon: inventaris
   layar, alur pengguna, daftar komponen, model data yang disimpulkan, dan
   matriks fitur — dari halaman publik, screenshot, listing toko aplikasi,
-  help center, dan akun Amir sendiri. Langkah pertama paket Replica.
-  Dipakai saat Amir bilang "clone aplikasi ini", "aplikasi X itu cara
+  help center, dan akunmu sendiri. Langkah pertama paket Replica.
+  Dipakai saat kamu bilang "clone aplikasi ini", "aplikasi X itu cara
   kerjanya bagaimana", "petakan aplikasi X", "aku mau bikin versiku
   sendiri dari X", atau mengirim URL / tautan toko aplikasi dan minta
   dibuat ulang.
@@ -17,9 +17,9 @@ Semua skill lain di paket ini berdiri di atas apa yang ditulis skill ini.
 Peta recon yang buruk menghasilkan clone yang buruk, jadi kerjakan langkah
 ini dengan teliti dan jangan terburu-buru.
 
-**Cara kerja di Muse:** skill ini dijalankan oleh divisi Riset (Chrome).
-Amir memberi perintah ke Senku, Senku mendelegasikan ke Riset, Riset
-melapor ke Senku, Senku melakukan QC, lalu Senku melapor ke Amir.
+**Cara kerja di Muse:** Muse menjalankan skill ini saat kamu memintanya.
+Kamu memberi perintah, Muse mengerjakan, lalu kamu memeriksa hasilnya
+sebelum lanjut ke skill berikutnya.
 
 Hasil kerja disimpan di folder proyek yang dikerjakan:
 
@@ -35,33 +35,33 @@ Skill ini membangun ulang **fungsi dan pola UX**, dengan cara clean-room.
 Ia mempelajari apa yang dilakukan aplikasi dan bagaimana pengguna bergerak
 di dalamnya. Ia tidak mengambil apa pun yang dimiliki aplikasi itu.
 
-- **Sumber publik dan akun Amir sendiri saja.** Jangan pernah login ke
-  akun yang bukan milik Amir, jangan pernah meminta kata sandi, jangan
+- **Sumber publik dan akunmu sendiri saja.** Jangan pernah login ke
+  akun yang bukan milikmu, jangan pernah meminta kata sandi, jangan
   melewati paywall atau halaman login dengan trik apa pun.
 - **Membaca, bukan scraping.** Tidak ada crawler, tidak ada unduhan massal,
   tidak ada loop otomatis. Baca halaman dengan kecepatan manusia, dengan
-  Amir hadir bila perlu membuka akunnya sendiri.
+  kamu hadir bila perlu membuka akunmu sendiri.
 - **Tidak ada kode sumber, tidak ada API privat.** Jangan membaca atau
   menyimpan bundle JavaScript aplikasi, jangan decompile binary-nya, jangan
   merekam panggilan network untuk menyalin endpoint. Dokumentasi API publik
   boleh dibaca.
 - **Cek syarat layanan.** Sebagian produk melarang penggunaan akun untuk
-  membangun produk pesaing. Kalau akun Amir terikat syarat seperti itu,
-  sampaikan ke Amir dan kerjakan hanya dari sumber publik.
+  membangun produk pesaing. Kalau akunmu terikat syarat seperti itu,
+  sampaikan ke pengguna dan kerjakan hanya dari sumber publik.
 - **Screenshot hanya referensi.** Screenshot disimpan di `replica/screens/`,
   dipakai untuk membandingkan layout, dan tidak pernah masuk ke clone.
 
 ## Langkah 1: tentukan scope
 
-Tanyakan tiga hal ini, atau ajukan jawaban dan minta persetujuan Amir:
+Tanyakan tiga hal ini, atau ajukan jawaban dan minta persetujuan pengguna:
 
 1. **Aplikasi apa, platform apa.** Web, iOS, Android, atau desktop.
 2. **Slice mana.** "Seluruh aplikasi X" bukan proyek. "Fitur inti X" adalah
    proyek. Default: core loop, yaitu satu alur yang membuat pengguna membayar.
-3. **Untuk siapa.** Untuk usaha Amir sendiri, untuk satu niche, atau produk
+3. **Untuk siapa.** Untuk usahamu sendiri, untuk satu niche, atau produk
    untuk dijual.
 
-Kalau Amir belum menjawab, jangan lanjut ke langkah 2.
+Kalau pengguna belum menjawab, jangan lanjut ke langkah 2.
 
 ## Langkah 2: daftar sumber
 
@@ -75,7 +75,7 @@ Susun tabel sumber dulu, setiap baris disertai URL. Urutan berdasarkan nilai:
 | listing toko aplikasi | screenshot tiap layar kunci, pitch, rating |
 | video walkthrough publik | alur nyata, klik demi klik |
 | situs marketing | positioning, core loop dalam kata-kata mereka |
-| akun Amir sendiri | wujud aslinya, semua state, digerakkan oleh Amir |
+| akunmu sendiri | wujud aslinya, semua state, digerakkan olehmu |
 | dokumentasi API publik | model data, hampir gratis |
 
 Catat sumber mana yang tidak bisa diakses dan kenapa. Jangan mengarang isi
@@ -83,11 +83,11 @@ sumber yang tidak dibaca.
 
 ## Langkah 2b: cek kelengkapan situs sendiri
 
-Sebelum memetakan pesaing lebih jauh, bandingkan halaman publik aplikasi
-Amir sendiri dengan halaman publik pesaing, memakai daftar sumber yang
+Sebelum memetakan pesaing lebih jauh, bandingkan halaman publik aplikasimu
+sendiri dengan halaman publik pesaing, memakai daftar sumber yang
 sama (Langkah 2):
 
-- Apakah **daftar harga** tampil di halaman publik aplikasi Amir?
+- Apakah **daftar harga** tampil di halaman publik aplikasimu?
   Berapa harganya, dan apakah cara bayarnya jelas (sekali bayar,
   langganan, token)?
 - Apakah **daftar fitur lengkap** tampil (untuk GuruCerdas: 17 modul)?
@@ -96,11 +96,11 @@ sama (Langkah 2):
   seperti yang ditampilkan pesaing?
 
 Tulis hasilnya di `replica/recon.md` sebagai temuan tersendiri, dengan
-perbandingan sejajar ("pesaing menampilkan X, aplikasi Amir tidak").
-Harga atau daftar fitur yang hanya berasal dari catatan Amir — dan
+perbandingan sejajar ("pesaing menampilkan X, aplikasimu tidak").
+Harga atau daftar fitur yang hanya berasal dari catatanmu — dan
 tidak terverifikasi di situs publik — ditandai **belum terverifikasi**,
 bukan disajikan sebagai fakta publik. Temuan ini penting: recon pesaing
-sekaligus mengaudit situs Amir sendiri, dan kekurangannya di sini
+sekaligus mengaudit situsmu sendiri, dan kekurangannya di sini
 merugikan saat calon pembeli membandingkan.
 
 ## Langkah 3: inventaris layar
@@ -176,4 +176,4 @@ Jangan menjanjikan clone yang sempurna.
 core loop, jumlah layar dan alur, tiga bagian tersulit, apa yang di luar
 scope, dan langkah berikutnya: `replica-architect`.
 
-Laporkan hasil ke Senku untuk QC sebelum lanjut ke skill berikutnya.
+Minta pengguna memeriksa hasil sebelum lanjut ke skill berikutnya.
