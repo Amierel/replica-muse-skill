@@ -3,7 +3,7 @@ name: replica-launch
 description: >-
   Menyiapkan peluncuran clone: landing page, harga, dan listing toko
   aplikasi yang sudah di-lint. Dipakai setelah replica-brand, atau saat
-  Amir bilang "buatkan landing page-nya", "tentukan harganya", atau
+  kamu bilang "buatkan landing page-nya", "tentukan harganya", atau
   "siapkan listing toko aplikasinya".
 ---
 
@@ -13,10 +13,9 @@ Membaca `replica/brand.md`, `replica/fixes.md` (sudut positioning dan
 rencana perbaikan), dan halaman harga publik aplikasi asli. Menulis
 `replica/launch/` berisi draf landing page, harga, dan listing.
 
-**Cara kerja di Muse:** skill ini dijalankan oleh divisi Riset (Chrome)
-bersama Desain & Video (Yuzuriha). Amir memberi perintah ke Senku, Senku
-mendelegasikan ke kedua divisi, keduanya melapor ke Senku, Senku
-melakukan QC, lalu Senku melapor ke Amir.
+**Cara kerja di Muse:** Muse menjalankan skill ini saat kamu memintanya.
+Kamu memberi perintah, Muse mengerjakan, lalu kamu memeriksa hasilnya
+sebelum lanjut ke skill berikutnya.
 
 Tool di folder skill ini:
 
@@ -32,7 +31,7 @@ Tool ini hanya memakai Python standard library dan tidak menyentuh network.
   semuanya berpijak pada tema keluhan teratas dari replica-entrepreneur,
   dengan bukti jumlah review dan sumber. Jangan mengarang testimoni.
 - **Harga dari data publik.** Harga dibandingkan dengan halaman harga
-  publik aplikasi asli dan dengan biaya menjalankan layanan Amir. Jangan
+  publik aplikasi asli dan dengan biaya menjalankan layananmu. Jangan
   mengarang harga pesaing yang tidak terlihat di halaman publik.
 - **Kata-kata sendiri.** Semua teks landing page dan listing ditulis fresh.
   Jangan menyalin kalimat aplikasi asli, dan jangan menaruh nama aplikasi
@@ -51,10 +50,10 @@ tampilan dari draf ini dengan token dan brand yang baru.
 
 ## Langkah 2: harga
 
-Tentukan harga dari tiga hal: harga publik aplikasi asli, biaya layanan
-Amir, dan keluhan harga yang muncul di review (misalnya harga per kursi
+Tentukan harga dari tiga hal: harga publik aplikasi asli, biaya layananmu,
+dan keluhan harga yang muncul di review (misalnya harga per kursi
 yang melonjak). Tulis paket harga, apa yang termasuk, dan alasan tiap
-paket. Minta persetujuan Amir — harga adalah keputusan Amir, bukan skill.
+paket. Minta persetujuan pengguna — harga adalah keputusan pengguna, bukan skill.
 
 ## Langkah 3: listing toko aplikasi
 
@@ -69,16 +68,16 @@ Jalankan `listing.py` pada draf listing. Perbaiki: judul terlalu panjang,
 klaim ranking, kata kunci terbuang, dan nama aplikasi asli yang masih
 tersisa. Ulangi sampai lolos.
 
-## Langkah 5: serahkan ke deploy
+## Langkah 5: siapkan untuk deploy
 
-Serahkan landing page, harga, dan listing yang sudah lolos lint ke
-replica-deploy, beserta daftar hal yang masih menunggu persetujuan Amir
+Siapkan landing page, harga, dan listing yang sudah lolos lint untuk
+replica-deploy, beserta daftar hal yang masih menunggu persetujuan pengguna
 (misalnya harga final dan tanggal rilis).
 
 ## Output
 
 Draf landing page, paket harga, draf listing yang lolos lint, dan
 ringkasan: sudut positioning yang dipakai, perbandingan harga, dan apa
-yang masih menunggu keputusan Amir. Langkah berikutnya: `replica-deploy`.
+yang masih menunggu keputusan pengguna. Langkah berikutnya: `replica-deploy`.
 
-Laporkan hasil ke Senku untuk QC sebelum lanjut ke skill berikutnya.
+Minta pengguna memeriksa hasil sebelum lanjut ke skill berikutnya.
