@@ -1,0 +1,8 @@
+feature,area,priority,original,clone,notes
+Login dengan email,Auth,must,yes,no,contoh — ganti dengan fitur nyata dari recon
+Dashboard utama,Dashboard,must,yes,no,contoh
+Buat janji baru,Booking,must,yes,no,contoh
+Batalkan janji,Booking,should,yes,no,contoh
+Pengingat email,Notifikasi,should,yes,no,contoh
+Ekspor ke CSV,Laporan,could,yes,no,contoh
+Marketplace partner,Integrasi,could,yes,skip,contoh — jaringan milik aplikasi asli, tidak di-clone
