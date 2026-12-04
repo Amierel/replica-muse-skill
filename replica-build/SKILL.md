@@ -4,7 +4,7 @@ description: >-
   Membangun ulang aplikasi layar demi layar dari peta recon: shell dulu,
   lalu alur inti sebagai vertical slice, lalu setiap layar dengan semua
   state-nya, sambil mencentang matriks fitur. Dipakai setelah
-  replica-design, atau saat Amir bilang "bangun clone-nya", "bangun layar
+  replica-design, atau saat kamu bilang "bangun clone-nya", "bangun layar
   ini", "mulai coding", atau "implementasikan halaman ini".
 ---
 
@@ -14,9 +14,9 @@ Membaca `replica/recon.md`, `replica/architecture.md`, dan
 `replica/design/`. Memperbarui `replica/features.csv` (kolom `clone`) dan
 menulis `replica/build-log.md`.
 
-**Cara kerja di Muse:** skill ini dijalankan oleh divisi Coding (Kaseki).
-Amir memberi perintah ke Senku, Senku mendelegasikan ke Kaseki, Kaseki
-melapor ke Senku, Senku melakukan QC, lalu Senku melapor ke Amir.
+**Cara kerja di Muse:** Muse menjalankan skill ini saat kamu memintanya.
+Kamu memberi perintah, Muse mengerjakan, lalu kamu memeriksa hasilnya
+sebelum lanjut ke skill berikutnya.
 
 ## Aturan
 
@@ -30,7 +30,7 @@ melapor ke Senku, Senku melakukan QC, lalu Senku melapor ke Amir.
 - **Token saja.** Tidak ada nilai hex atau piksel mentah di komponen. Kalau
   ada nilai yang hilang, tambahkan ke token.
 - **Kode bersih dan siap jalan.** Tanpa placeholder yang terpotong, sesuai
-  standar kerja Kaseki: kode modular, komentar singkat pada logika utama.
+  standar kerja Muse: kode modular, komentar singkat pada logika utama.
 
 ## Langkah 1: shell
 
@@ -86,7 +86,7 @@ dan di chat. Jangan diam-diam mengirim setengahnya.
 ## Kalau mentok soal cara kerja sesuatu
 
 Kembali ke aplikasi asli sebagai pengguna: baca artikel bantuannya, tonton
-video walkthrough publiknya, pakai akun Amir sendiri. Jangan menggali
+video walkthrough publiknya, pakai akunmu sendiri. Jangan menggali
 kode atau panggilan network-nya. Lalu bangun versi sendiri dari perilaku
 itu.
 
@@ -97,4 +97,4 @@ disimpan, dan ringkasan: layar selesai dari total, must-have selesai
 dari total, apa berikutnya. Lalu `replica-backend` kalau data layer
 masih palsu, atau `replica-test` kalau sudah nyata.
 
-Laporkan hasil ke Senku untuk QC sebelum lanjut ke skill berikutnya.
+Minta pengguna memeriksa hasil sebelum lanjut ke skill berikutnya.
