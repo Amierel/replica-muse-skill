@@ -56,6 +56,70 @@ class TestLoadReviews(unittest.TestCase):
             self.assertEqual(caught.exception.code, 2)
 
 
+class TestRatingWeight(unittest.TestCase):
+    def test_empty_rating_is_neutral(self):
+        # Rating kosong/0 bukan keluhan berat: bobot 1.0, bukan 2.0.
+        self.assertEqual(reviews.rating_weight(0), 1.0)
+        self.assertEqual(reviews.rating_weight(0.0), 1.0)
+
+    def test_rating_scale(self):
+        self.assertEqual(reviews.rating_weight(1), 2.0)
+        self.assertEqual(reviews.rating_weight(2), 2.0)
+        self.assertEqual(reviews.rating_weight(3), 1.5)
+        self.assertEqual(reviews.rating_weight(4), 1.0)
+        self.assertEqual(reviews.rating_weight(5), 1.0)
+
+
+class TestSentiment(unittest.TestCase):
+    def test_trial_testimonials_are_praise_not_complaints(self):
+        # Data uji coba nyata: 3 testimoni SIAP GURU dari trial pertama.
+        csv_path = ROOT / "trial-gurucerdas" / "replica" / "reviews.csv"
+        themes_path = ROOT / "trial-gurucerdas" / "replica" / "themes.json"
+        themes = reviews.load_themes(themes_path)
+        kept, _ = reviews.load_reviews(csv_path)
+        self.assertEqual(len(kept), 3)
+        ranked, unmatched, praise, flagged = reviews.analyse(kept, themes)
+        self.assertEqual(len(praise), 3)
+        self.assertEqual(len(unmatched), 0)
+        for theme in ranked:
+            self.assertEqual(theme["count"], 0)
+
+    def test_anti_cheat_praise_flagged_for_manual_review(self):
+        csv_path = ROOT / "trial-gurucerdas" / "replica" / "reviews.csv"
+        themes_path = ROOT / "trial-gurucerdas" / "replica" / "themes.json"
+        themes = reviews.load_themes(themes_path)
+        kept, _ = reviews.load_reviews(csv_path)
+        _, _, _, flagged = reviews.analyse(kept, themes)
+        self.assertEqual(len(flagged), 1)
+        self.assertIn("tidak bisa berpindah tab", flagged[0]["text"])
+
+    def test_mixed_review_still_counts_as_complaint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path, themes_path = write_files(
+                tmp,
+                "App Store,https://contoh.test/1,2026-01-01,2,"
+                "Fitur ini sangat membantu tapi sering error\n",
+            )
+            themes = reviews.load_themes(themes_path)
+            kept, _ = reviews.load_reviews(csv_path)
+            ranked, _, praise, _ = reviews.analyse(kept, themes)
+            bug = next(t for t in ranked if t["name"] == "bug")
+            self.assertEqual(bug["count"], 1)
+            self.assertEqual(len(praise), 0)
+
+    def test_empty_rating_without_theme_not_unmatched(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path, themes_path = write_files(
+                tmp,
+                "Situs,https://contoh.test/1,,,Tidak ada yang cocok di tema\n",
+            )
+            themes = reviews.load_themes(themes_path)
+            kept, _ = reviews.load_reviews(csv_path)
+            self.assertEqual(reviews.rating_weight(kept[0]["rating"]), 1.0)
+            _, unmatched, _, _ = reviews.analyse(kept, themes)
+            self.assertEqual(len(unmatched), 0)
+
+
 class TestAnalyse(unittest.TestCase):
     def test_low_rating_weighs_more(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -66,7 +130,7 @@ class TestAnalyse(unittest.TestCase):
             )
             themes = reviews.load_themes(themes_path)
             kept, _ = reviews.load_reviews(csv_path)
-            ranked, _ = reviews.analyse(kept, themes)
+            ranked, _, _, _ = reviews.analyse(kept, themes)
             harga = next(t for t in ranked if t["name"] == "harga")
             self.assertEqual(harga["count"], 2)
             # bobot: rating 1 (2.0, baru x1.25) + rating 5 (1.0, baru x1.25)
@@ -80,7 +144,7 @@ class TestAnalyse(unittest.TestCase):
             )
             themes = reviews.load_themes(themes_path)
             kept, _ = reviews.load_reviews(csv_path)
-            ranked, _ = reviews.analyse(kept, themes)
+            ranked, _, _, _ = reviews.analyse(kept, themes)
             bug = next(t for t in ranked if t["name"] == "bug")
             self.assertTrue(bug["thin"])
 
@@ -92,7 +156,7 @@ class TestAnalyse(unittest.TestCase):
             )
             themes = reviews.load_themes(themes_path)
             kept, _ = reviews.load_reviews(csv_path)
-            _, unmatched = reviews.analyse(kept, themes)
+            _, unmatched, _, _ = reviews.analyse(kept, themes)
             self.assertEqual(len(unmatched), 1)
 
 
@@ -115,6 +179,20 @@ class TestMain(unittest.TestCase):
             csv_path = Path(tmp) / "reviews.csv"
             csv_path.write_text(CSV_HEADER, encoding="utf-8")
             self.assertEqual(reviews.main([str(csv_path)]), 2)
+
+    def test_praise_and_negation_sections_in_output(self):
+        csv_path = ROOT / "trial-gurucerdas" / "replica" / "reviews.csv"
+        themes_path = ROOT / "trial-gurucerdas" / "replica" / "themes.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "feedback.md"
+            code = reviews.main(
+                [str(csv_path), "--themes", str(themes_path), "--out", str(out)]
+            )
+            self.assertEqual(code, 0)
+            text = out.read_text(encoding="utf-8")
+            self.assertIn("Pujian (bukan keluhan)", text)
+            self.assertIn("Cocok negasi", text)
+            self.assertIn("tidak bisa berpindah tab", text)
 
 
 if __name__ == "__main__":
