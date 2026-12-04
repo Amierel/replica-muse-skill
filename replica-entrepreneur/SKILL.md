@@ -5,7 +5,7 @@ description: >-
   (toko aplikasi, G2, Capterra, Trustpilot, Reddit, Hacker News, papan
   permintaan fitur), meranking apa yang mereka benci dan apa yang hilang,
   lalu mengubahnya menjadi rencana perbaikan dan sudut positioning yang
-  bisa dijual. Dipakai setelah replica-diff, atau saat Amir bilang "apa
+  bisa dijual. Dipakai setelah replica-diff, atau saat kamu bilang "apa
   yang dibenci pengguna X", "baca review-nya", "cari celahnya", "bagaimana
   supaya versiku lebih bagus", atau "apakah aplikasi ini layak di-clone".
 ---
@@ -14,11 +14,11 @@ description: >-
 
 Clone yang sama persis dengan aslinya tidak punya alasan untuk ada.
 Skill ini mencari alasannya: apa yang dibenci pengguna aplikasi asli,
-dengan kata-kata mereka sendiri, lalu memperbaikinya di versi Amir.
+dengan kata-kata mereka sendiri, lalu memperbaikinya di versimu.
 
-**Cara kerja di Muse:** skill ini dijalankan oleh divisi Riset (Chrome).
-Amir memberi perintah ke Senku, Senku mendelegasikan ke Riset, Riset
-melapor ke Senku, Senku melakukan QC, lalu Senku melapor ke Amir.
+**Cara kerja di Muse:** Muse menjalankan skill ini saat kamu memintanya.
+Kamu memberi perintah, Muse mengerjakan, lalu kamu memeriksa hasilnya
+sebelum lanjut ke skill berikutnya.
 
 Tool di folder skill ini:
 
@@ -43,7 +43,7 @@ temanya dengan kategori aplikasi sebelum menjalankan tool.
   lewat browser, dan salin barisnya ke sheet. Tidak ada library scraping
   terhadap toko atau situs review yang syaratnya melarang. Feed dan API
   publik resmi boleh dipakai sesuai syaratnya.
-- **Tidak ada review palsu, selamanya.** Bukan untuk aplikasi Amir, bukan
+- **Tidak ada review palsu, selamanya.** Bukan untuk aplikasimu, bukan
   untuk menjatuhkan aplikasi lain. Di banyak negara hal itu melanggar hukum.
 - **Review bukan testimoni.** Kata-kata reviewer adalah bahan riset.
   Jangan menaruhnya di landing page.
@@ -60,7 +60,7 @@ Targetkan 100+ review dari minimal 3 sumber, yang terbaru dulu:
 | Reddit | cari "X alternative", "switched from X", "X sucks", "X vs" |
 | Hacker News | pencarian situs atau API publiknya, query yang sama |
 | papan permintaan fitur aplikasi asli | roadmap atau board publik dan jumlah vote-nya |
-| changelog aplikasi asli | apa yang sudah mereka kirim, supaya Amir tidak "memperbaiki" yang sudah diperbaiki |
+| changelog aplikasi asli | apa yang sudah mereka kirim, supaya kamu tidak "memperbaiki" yang sudah diperbaiki |
 
 Setiap baris di `replica/reviews.csv`: `source,url,date,rating,text`,
 teks disalin persis. Baca juga review bintang 3 dan 4. "Suka, tapi..."
@@ -84,7 +84,7 @@ dari 10**, berhenti di sini — jangan lanjut ke ranking keluhan.
 3. Lanjutkan ke Langkah 5 (sudut positioning) hanya dari inferensi itu,
    dengan kelemahan buktinya ditulis jujur. Langkah 3 (tiga daftar) dan
    Langkah 4 (rencana perbaikan) dilewati karena tidak ada bukti
-   keluhan yang bisa diranking. Laporkan hasilnya ke Senku untuk QC
+   keluhan yang bisa diranking. Laporkan hasilnya ke pengguna untuk diperiksa
    seperti biasa.
 
 Testimoni di situs pesaing sendiri bukan review independen dan tidak
@@ -123,7 +123,7 @@ Pilih 5–8 teratas berdasarkan bukti dikali murahnya memperbaikinya.
 Untuk setiap item: apa yang dibangun atau diubah, ukuran (S/M/L), skill
 mana yang mengerjakannya, dan buktinya. Tambahkan setiap item ke
 `replica/features.csv` sebagai baris baru dengan `original` diisi `no`.
-Keluhan harga dan penagihan diteruskan ke `replica-launch`.
+Keluhan harga dan penagihan dipakai lagi di `replica-launch`.
 
 ## Langkah 5: sudut positioning
 
@@ -131,14 +131,14 @@ Tiga opsi positioning, masing-masing berpijak pada tema teratas:
 
 ```
 Untuk {{siapa}} yang {{membenci hal ini tentang aplikasi asli, dengan kata sederhana}},
-{{aplikasi Amir}} {{melakukan hal ini sebagai gantinya}}.
+{{aplikasimu}} {{melakukan hal ini sebagai gantinya}}.
 Bukti: {{tema}}, {{n}} review dari {{n}} sumber.
 ```
 
 Rekomendasikan satu. Sudut ini menggerakkan nama dan suara di
 replica-brand dan hero di replica-launch. Jangan menaruh nama aplikasi
-asli di nama aplikasi, iklan, atau listing Amir. Halaman perbandingan
-faktual adalah pertanyaan hukum untuk pengacara di negara Amir.
+asli di nama aplikasi, iklan, atau listingmu. Halaman perbandingan
+faktual adalah pertanyaan hukum untuk pengacara di negaramu.
 
 ## Output
 
@@ -147,4 +147,4 @@ daftar, rencana perbaikan, sudut positioning), baris baru di
 `features.csv`, dan ringkasan yang menyebutkan ukuran sampel. Langkah
 berikutnya: `replica-brand`.
 
-Laporkan hasil ke Senku untuk QC sebelum lanjut ke skill berikutnya.
+Minta pengguna memeriksa hasil sebelum lanjut ke skill berikutnya.
