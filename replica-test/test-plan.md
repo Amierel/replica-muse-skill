@@ -4,7 +4,7 @@
 
 - **Proyek:** [nama proyek clone]
 - **Tanggal:** [YYYY-MM-DD]
-- **Dikerjakan oleh:** divisi Coding (Kaseki) + QC Senku
+- **Dikerjakan oleh:** Muse
 
 ## Alur F01 — [nama alur]
 
