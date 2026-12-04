@@ -3,7 +3,7 @@ name: replica-diff
 description: >-
   Membandingkan clone dengan aplikasi asli: skor parity fitur dan layout,
   daftar yang hilang, dan keputusan layak rilis atau belum. Dipakai setelah
-  replica-test, atau saat Amir bilang "bandingkan dengan aslinya",
+  replica-test, atau saat kamu bilang "bandingkan dengan aslinya",
   "seberapa mirip clone-nya", atau "sudah layak rilis belum".
 ---
 
@@ -13,9 +13,9 @@ Membaca `replica/recon.md`, `replica/features.csv`, screenshot referensi
 di `replica/screens/`, dan screenshot clone di `replica/clone-screens/`.
 Menulis `replica/diff.md`.
 
-**Cara kerja di Muse:** skill ini dijalankan oleh Senku sendiri sebagai QC.
-Hasilnya dilaporkan ke Amir dan bukan keputusan mutlak — keputusan akhir
-tetap di tangan Amir.
+**Cara kerja di Muse:** Muse menjalankan skill ini sebagai pemeriksaan
+kualitas (QC) atas hasil skill sebelumnya. Hasilnya dilaporkan ke pengguna
+dan bukan keputusan mutlak — keputusan akhir tetap di tangan pengguna.
 
 Tool di folder skill ini:
 
@@ -33,7 +33,7 @@ network.
   bukan dari kesan. Layout dinilai dari perbandingan screenshot, bukan
   dari ingatan.
 - **Yang sengaja di-skip tidak dinilai.** Fitur yang masuk daftar `skip`
-  di recon tidak mengurangi skor, dan fitur tambahan buatan Amir tidak
+  di recon tidak mengurangi skor, dan fitur tambahan buatanmu tidak
   menambah skor.
 - **Partial dihitung setengah.** Fitur yang baru sebagian jalan bukan
   `yes` dan bukan `no`.
@@ -69,11 +69,11 @@ Tulis `replica/diff.md` berisi:
 5. Keputusan: layak rilis, layak rilis dengan catatan, atau belum layak —
    beserta alasan dan daftar perbaikan yang harus dikerjakan dulu.
 
-## Langkah 4: serahkan perbaikan
+## Langkah 4: perbaiki dulu
 
-Kalau belum layak rilis, serahkan daftar perbaikan ke Kaseki (untuk
-fitur) atau Yuzuriha (untuk layout), lalu ulangi skill ini setelah
-perbaikan selesai. Jangan mengubah skor supaya terlihat bagus.
+Kalau belum layak rilis, perbaiki daftar itu (fitur dan layout), lalu
+ulangi skill ini setelah perbaikan selesai. Jangan mengubah skor supaya
+terlihat bagus.
 
 ## Output
 
@@ -81,4 +81,4 @@ perbaikan selesai. Jangan mengubah skor supaya terlihat bagus.
 layar dengan selisih layout terbesar, dan keputusan rilis. Langkah
 berikutnya: `replica-entrepreneur`.
 
-Laporkan hasil ke Amir — ini bahan keputusan, bukan keputusan.
+Laporkan hasil ke pengguna — ini bahan keputusan, bukan keputusan.
