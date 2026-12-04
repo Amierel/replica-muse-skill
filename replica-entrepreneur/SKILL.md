@@ -66,14 +66,42 @@ Setiap baris di `replica/reviews.csv`: `source,url,date,rating,text`,
 teks disalin persis. Baca juga review bintang 3 dan 4. "Suka, tapi..."
 adalah tempat perbaikan terbaik bersembunyi.
 
+## Langkah 1b: jalur "tidak ada review"
+
+Kalau setelah mencari di 3+ sumber total review yang terkumpul **kurang
+dari 10**, berhenti di sini — jangan lanjut ke ranking keluhan.
+
+1. Tulis di `replica/fixes.md`: **"Tidak ada bukti keluhan"** — sebutkan
+   jumlah review yang ditemukan, sumber yang sudah dicari, dan tanggal
+   pencarian. Jangan mengarang keluhan untuk mengisi kekosongan.
+2. Beralih ke **analisis model bisnis pesaing** sebagai pengganti, dari
+   sumber publik yang sama: harga dan cara bayarnya (sekali bayar,
+   langganan, token, gratis), batasan (kuota, jumlah dokumen, jumlah
+   pengguna), dan syarat (butuh API key sendiri, butuh akun tertentu,
+   batasan perangkat). Setiap poin diberi label **INFERENSI** — ini
+   dugaan dari model bisnisnya, bukan keluhan pengguna — dan disertai
+   sumbernya.
+3. Lanjutkan ke Langkah 5 (sudut positioning) hanya dari inferensi itu,
+   dengan kelemahan buktinya ditulis jujur. Langkah 3 (tiga daftar) dan
+   Langkah 4 (rencana perbaikan) dilewati karena tidak ada bukti
+   keluhan yang bisa diranking. Laporkan hasilnya ke Senku untuk QC
+   seperti biasa.
+
+Testimoni di situs pesaing sendiri bukan review independen dan tidak
+boleh dipakai sebagai bukti keluhan — paling jauh sebagai bahan
+pujian pesaing, dan itu pun ditandai sumbernya.
+
 ## Langkah 2: ranking
 
 Jalankan `reviews.py` pada `replica/reviews.csv`. Tool mengelompokkan
 review ke tema, memberi bobot lebih pada rating rendah dan review terbaru,
 menandai tema dengan kurang dari 3 review atau hanya dari satu sumber
 sebagai tipis, dan menampilkan rating rendah yang tidak cocok dengan tema
-apa pun. Baca daftar terakhir itu dengan tangan — sering kali itu bagian
-terbaik.
+apa pun. Baris yang isinya pujian (kata positif, tanpa kata keluhan)
+dilaporkan terpisah sebagai **pujian**, bukan keluhan. Baris dengan kata
+negasi dalam kalimat yang juga memuji (mis. "tidak bisa berpindah tab"
+sebagai pujian anti-curang) tidak dihitung sebagai keluhan, tapi ditandai
+untuk ditinjau manual — baca daftar itu dengan tangan.
 
 ## Langkah 3: tiga daftar
 
