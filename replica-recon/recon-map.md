@@ -6,9 +6,9 @@
 - **Aplikasi:** [nama aplikasi asli]
 - **Platform:** [web / iOS / Android / desktop]
 - **Slice:** [bagian yang di-clone, misalnya alur inti saja]
-- **Untuk siapa:** [pengguna target versi Amir]
+- **Untuk siapa:** [pengguna target versimu]
 - **Tanggal recon:** [YYYY-MM-DD]
-- **Dikerjakan oleh:** divisi Riset (Chrome), via Senku
+- **Dikerjakan oleh:** Muse
 
 ## Core loop
 
@@ -25,7 +25,7 @@ mengapa mereka membayar.]
 | listing toko aplikasi | | | |
 | video walkthrough publik | | | |
 | situs marketing | | | |
-| akun Amir sendiri | — | | |
+| akunmu sendiri | — | | |
 | dokumentasi API publik | | | |
 
 ## Inventaris layar
