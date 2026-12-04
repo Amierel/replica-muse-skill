@@ -4,7 +4,7 @@ description: >-
   Menguji clone dengan rencana tes dari alur pengguna: happy path dan edge
   case, mencatat bug berdasarkan severity sampai tidak ada bug S1 atau S2
   yang terbuka. Dipakai setelah replica-build dan replica-backend, atau
-  saat Amir bilang "tes aplikasinya", "cari bug-nya", atau "buatkan rencana
+  saat kamu bilang "tes aplikasinya", "cari bug-nya", atau "buatkan rencana
   tes".
 ---
 
@@ -15,10 +15,9 @@ Membaca `replica/recon.md`, `replica/architecture.md`, dan
 test-plan.md di folder skill ini) dan `replica/bug-report.md`
 (template: bug-report.md di folder skill ini).
 
-**Cara kerja di Muse:** skill ini dijalankan oleh divisi Coding (Kaseki)
-bersama QC Senku. Amir memberi perintah ke Senku, Senku mendelegasikan
-ke Kaseki, Kaseki melapor ke Senku, Senku melakukan QC, lalu Senku
-melapor ke Amir.
+**Cara kerja di Muse:** Muse menjalankan skill ini saat kamu memintanya.
+Kamu memberi perintah, Muse mengerjakan, lalu kamu memeriksa hasilnya
+sebelum lanjut ke skill berikutnya.
 
 ## Aturan
 
@@ -52,7 +51,7 @@ beserta screenshot bila gagal.
 
 Jalankan edge case dari rencana tes. Untuk kasus yang sulit diuji manual
 (misalnya slot diambil bersamaan), tulis skrip tes kecil yang ditulis
-Kaseki untuk keperluan itu — jangan memakai skrip dari aplikasi asli.
+Muse untuk keperluan itu — jangan memakai skrip dari aplikasi asli.
 
 ## Langkah 4: laporkan bug
 
@@ -69,7 +68,7 @@ Terjadi: ...
 
 ## Langkah 5: perbaiki dan uji ulang
 
-Serahkan laporan bug ke Kaseki untuk diperbaiki, lalu uji ulang kasus
+Perbaiki bug dari laporan itu, lalu uji ulang kasus
 yang gagal. Ulangi sampai tidak ada S1/S2 terbuka. Catat di laporan
 berapa putaran yang dibutuhkan dan bug apa yang sengaja ditunda.
 
@@ -79,4 +78,4 @@ berapa putaran yang dibutuhkan dan bug apa yang sengaja ditunda.
 diuji, berapa lolos, berapa bug per severity, dan apa yang masih terbuka.
 Langkah berikutnya: `replica-diff`.
 
-Laporkan hasil ke Senku untuk QC sebelum lanjut ke skill berikutnya.
+Minta pengguna memeriksa hasil sebelum lanjut ke skill berikutnya.
