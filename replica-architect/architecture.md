@@ -4,7 +4,7 @@
 
 - **Proyek:** [nama proyek clone]
 - **Tanggal:** [YYYY-MM-DD]
-- **Dikerjakan oleh:** divisi Coding (Kaseki), via Senku
+- **Dikerjakan oleh:** Muse
 - **Ukuran proyek (dari recon):** [S / M / L / XL]
 
 ## Keputusan stack
