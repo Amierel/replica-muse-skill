@@ -4,7 +4,7 @@ description: >-
   Menambahkan auth, database, pembayaran, dan integrasi ke clone: sign up,
   login, penyimpanan data, pembayaran, dan API pihak ketiga lewat API resmi.
   Dipakai setelah replica-build (atau bersamaan dengan vertical slice),
-  atau saat Amir bilang "tambahkan login", "sambungkan database",
+  atau saat kamu bilang "tambahkan login", "sambungkan database",
   "tambahkan pembayaran", atau "integrasikan kalender/email".
 ---
 
@@ -14,19 +14,19 @@ Membaca `replica/recon.md`, `replica/architecture.md`, dan kode yang
 sudah dibangun replica-build. Menggantikan data layer palsu dengan yang
 nyata, tanpa mengubah kode layar.
 
-**Cara kerja di Muse:** skill ini dijalankan oleh divisi Coding (Kaseki).
-Amir memberi perintah ke Senku, Senku mendelegasikan ke Kaseki, Kaseki
-melapor ke Senku, Senku melakukan QC, lalu Senku melapor ke Amir.
+**Cara kerja di Muse:** Muse menjalankan skill ini saat kamu memintanya.
+Kamu memberi perintah, Muse mengerjakan, lalu kamu memeriksa hasilnya
+sebelum lanjut ke skill berikutnya.
 
 ## Aturan
 
 - **API resmi saja.** Integrasi pihak ketiga hanya lewat dokumentasi API
-  resmi mereka, dengan kunci milik Amir sendiri. Jangan memakai endpoint
+  resmi mereka, dengan kunci milikmu sendiri. Jangan memakai endpoint
   privat atau tidak terdokumentasi.
 - **Kunci tidak pernah masuk ke kode.** Kunci API, kata sandi, dan token
   disimpan di environment / secret store, tidak pernah di-commit dan
   tidak pernah ditulis di chat.
-- **Data Amir tetap milik Amir.** Jangan mengirim data pengguna ke layanan
+- **Datamu tetap milikmu.** Jangan mengirim data pengguna ke layanan
   yang tidak diperlukan. Tulis di laporan layanan apa saja yang menerima
   data apa.
 - **Validasi di server.** Semua aturan penting (misalnya slot tidak boleh
@@ -81,4 +81,4 @@ yang berjalan dengan data nyata, dan ringkasan: apa yang disambungkan,
 apa yang masih palsu, dan risiko keamanan yang tersisa. Langkah
 berikutnya: `replica-test`.
 
-Laporkan hasil ke Senku untuk QC sebelum lanjut ke skill berikutnya.
+Minta pengguna memeriksa hasil sebelum lanjut ke skill berikutnya.
