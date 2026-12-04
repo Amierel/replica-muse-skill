@@ -3,7 +3,7 @@ name: replica-architect
 description: >-
   Merencanakan stack, skema database, dan API untuk clone dari peta recon:
   memilih teknologi, menulis skema, dan mengurutkan pembangunan. Dipakai
-  setelah replica-recon, atau saat Amir bilang "rencanakan arsitekturnya",
+  setelah replica-recon, atau saat kamu bilang "rencanakan arsitekturnya",
   "stack apa yang dipakai", "buatkan skema database-nya", atau "urutkan
   pembangunannya".
 ---
@@ -13,19 +13,18 @@ description: >-
 Membaca `replica/recon.md` dan `replica/features.csv`. Menulis
 `replica/architecture.md` (template: architecture.md di folder skill ini).
 
-**Cara kerja di Muse:** skill ini dijalankan oleh divisi Coding (Kaseki).
-Amir memberi perintah ke Senku, Senku mendelegasikan ke Kaseki, Kaseki
-melapor ke Senku, Senku melakukan QC, lalu Senku melapor ke Amir.
+**Cara kerja di Muse:** Muse menjalankan skill ini saat kamu memintanya.
+Kamu memberi perintah, Muse mengerjakan, lalu kamu memeriksa hasilnya
+sebelum lanjut ke skill berikutnya.
 
 ## Aturan
 
 - **Keputusan harus beralasan.** Setiap pilihan stack disertai alasan dan
   alternatif yang ditolak beserta alasannya. Jangan memilih teknologi
   karena sedang tren.
-- **Sesuaikan dengan yang sudah ada.** Kalau proyek ini untuk usaha Amir
-  yang sudah berjalan (misalnya GuruCerdas: web + Google Apps Script),
-  utamakan stack yang sudah dipakai Amir, kecuali ada alasan kuat untuk
-  pindah.
+- **Sesuaikan dengan yang sudah ada.** Kalau proyek ini untuk usaha yang sudah berjalan (misalnya GuruCerdas:
+  web + Google Apps Script), utamakan stack yang sudah dipakai, kecuali
+  ada alasan kuat untuk pindah.
 - **Jangan over-engineering.** Proyek ukuran S tidak butuh arsitektur
   ukuran L. Pilih yang paling sederhana yang masih bisa tumbuh.
 - **Tebakan tetap tebakan.** Kalau model data dari recon masih berupa
@@ -35,7 +34,7 @@ melapor ke Senku, Senku melakukan QC, lalu Senku melapor ke Amir.
 
 Baca `replica/recon.md` sampai paham: core loop, daftar layar, alur,
 entitas, bagian tersulit, dan ukuran proyek (S/M/L/XL). Kalau ada bagian
-recon yang tidak jelas, tanyakan ke Senku — jangan menebak diam-diam.
+recon yang tidak jelas, tanyakan ke pengguna — jangan menebak diam-diam.
 
 ## Langkah 2: pilih stack
 
@@ -44,7 +43,7 @@ Pilih dan catat:
 1. **Frontend:** framework dan bahasa (misalnya React, atau HTML/CSS/JS
    polos untuk proyek kecil).
 2. **Backend:** bahasa dan framework, atau serverless / Google Apps Script
-   bila cocok dengan kebutuhan Amir.
+   bila cocok dengan kebutuhanmu.
 3. **Database:** jenis dan layanan (relasional, dokumen, atau spreadsheet
    sebagai database untuk proyek kecil).
 4. **Auth:** cara login (email + kata sandi, Google login, atau tanpa login).
@@ -94,4 +93,4 @@ dibangun pada versi pertama.
 skema database, daftar API, urutan build, dan risiko. Akhiri dengan
 ringkasan lima baris dan langkah berikutnya: `replica-design`.
 
-Laporkan hasil ke Senku untuk QC sebelum lanjut ke skill berikutnya.
+Minta pengguna memeriksa hasil sebelum lanjut ke skill berikutnya.
