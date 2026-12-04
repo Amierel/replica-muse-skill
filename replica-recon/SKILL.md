@@ -81,6 +81,28 @@ Susun tabel sumber dulu, setiap baris disertai URL. Urutan berdasarkan nilai:
 Catat sumber mana yang tidak bisa diakses dan kenapa. Jangan mengarang isi
 sumber yang tidak dibaca.
 
+## Langkah 2b: cek kelengkapan situs sendiri
+
+Sebelum memetakan pesaing lebih jauh, bandingkan halaman publik aplikasi
+Amir sendiri dengan halaman publik pesaing, memakai daftar sumber yang
+sama (Langkah 2):
+
+- Apakah **daftar harga** tampil di halaman publik aplikasi Amir?
+  Berapa harganya, dan apakah cara bayarnya jelas (sekali bayar,
+  langganan, token)?
+- Apakah **daftar fitur lengkap** tampil (untuk GuruCerdas: 17 modul)?
+  Atau calon pembeli harus login / bertanya dulu untuk tahu isinya?
+- Apakah ada **contoh hasil nyata** (dokumen contoh, screenshot, demo)
+  seperti yang ditampilkan pesaing?
+
+Tulis hasilnya di `replica/recon.md` sebagai temuan tersendiri, dengan
+perbandingan sejajar ("pesaing menampilkan X, aplikasi Amir tidak").
+Harga atau daftar fitur yang hanya berasal dari catatan Amir — dan
+tidak terverifikasi di situs publik — ditandai **belum terverifikasi**,
+bukan disajikan sebagai fakta publik. Temuan ini penting: recon pesaing
+sekaligus mengaudit situs Amir sendiri, dan kekurangannya di sini
+merugikan saat calon pembeli membandingkan.
+
 ## Langkah 3: inventaris layar
 
 Satu baris per layar. ID stabil: S01, S02, dan seterusnya. Semua file lain
