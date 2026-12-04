@@ -12,8 +12,7 @@ menyentuh network (butuh Python 3.8+).
 > **Terinspirasi dari** replica-skill karya Jake Schincariol (MIT).
 > Paket ini adalah tulis-ulang bersih (clean-room) untuk Muse: semua
 > teks skill dan semua kode tool ditulis ulang dari nol berdasarkan
-> metode yang sama, disesuaikan dengan cara kerja Muse dan tim
-> Kerajaan Sains. Bukan salinan repo aslinya.
+> metode yang sama, disesuaikan dengan cara kerja Muse. Bukan salinan repo aslinya.
 
 ---
 
@@ -25,12 +24,11 @@ menyentuh network (butuh Python 3.8+).
 cp -r replica-muse/replica-* ~/workspace/custom-skills/
 ```
 
-2. Beri tahu Senku bahwa skill baru sudah terpasang, supaya Senku
-   mendelegasikannya ke divisi yang tepat.
+2. Beri tahu Muse-mu bahwa skill baru sudah terpasang.
 3. Tidak ada langkah lain. Tidak ada pip install, tidak ada API key.
 
 > Catatan: skill ini **belum** terpasang otomatis. Pemasangan ke
-> `~/workspace/custom-skills/` adalah langkah terpisah setelah QC Senku.
+> `~/workspace/custom-skills/` adalah langkah terpisah; periksa hasilnya sebelum dipakai.
 
 ## Cara pakai
 
@@ -42,27 +40,26 @@ recon -> architect -> design -> build -> backend -> test -> diff
   -> entrepreneur -> brand -> launch -> deploy
 ```
 
-| skill | yang dilakukan | divisi |
+| skill | yang dilakukan | hasil |
 | --- | --- | --- |
-| replica-recon | Memetakan layar, alur, komponen, model data, matriks fitur | Riset (Chrome) |
-| replica-architect | Memilih stack, skema database, API, urutan build | Coding (Kaseki) |
-| replica-design | Sistem desain: token warna, tipografi, spacing, komponen | Desain (Yuzuriha) |
-| replica-build | Membangun layar demi layar dari peta recon | Coding (Kaseki) |
-| replica-backend | Auth, database, pembayaran, integrasi | Coding (Kaseki) |
-| replica-test | Rencana tes, jalankan alur, laporkan bug | Coding + QC Senku |
-| replica-diff | Skor parity fitur dan layout vs aplikasi asli | Senku (QC) |
-| replica-entrepreneur | Baca review asli, ranking keluhan, sudut positioning | Riset (Chrome) |
-| replica-brand | Nama, palet, logo brief, sapu nama asli | Desain (Yuzuriha) |
-| replica-launch | Landing page, harga, listing toko aplikasi | Riset + Desain |
-| replica-deploy | Preflight, DNS, rilis ke domain Amir | Coding (Kaseki) |
+| replica-recon | Memetakan layar, alur, komponen, model data, matriks fitur | Peta recon, matriks fitur |
+| replica-architect | Memilih stack, skema database, API, urutan build | Arsitektur, stack, urutan build |
+| replica-design | Sistem desain: token warna, tipografi, spacing, komponen | Token desain, spesifikasi komponen |
+| replica-build | Membangun layar demi layar dari peta recon | Layar-layar aplikasi |
+| replica-backend | Auth, database, pembayaran, integrasi | Auth, database, integrasi |
+| replica-test | Rencana tes, jalankan alur, laporkan bug | Rencana tes, laporan bug |
+| replica-diff | Skor parity fitur dan layout vs aplikasi asli | Skor parity, keputusan rilis |
+| replica-entrepreneur | Baca review asli, ranking keluhan, sudut positioning | Ranking keluhan, positioning |
+| replica-brand | Nama, palet, logo brief, sapu nama asli | Nama, palet, dan logo brief baru |
+| replica-launch | Landing page, harga, listing toko aplikasi | Landing page, harga, listing |
+| replica-deploy | Preflight, DNS, rilis ke domainmu | Aplikasi rilis di produksi |
 
 Skill boleh juga dijalankan sendiri. Misalnya hanya
 `replica-entrepreneur` pada aplikasi yang sedang dipertimbangkan
 adalah cara yang bagus untuk menilai apakah aplikasi itu layak di-clone.
 
-Alur perintah mengikuti SOP Kerajaan Sains: Amir → Senku → divisi →
-lapor ke Senku → QC Senku → lapor ke Amir. Keputusan akhir selalu di
-tangan Amir.
+Alur kerja: kamu meminta → Muse mengerjakan → kamu memeriksa hasilnya
+→ lanjut ke skill berikutnya. Keputusan akhir selalu di tangan pengguna.
 
 ## Contoh pemakaian (contoh saja, bukan riset sungguhan)
 
@@ -145,7 +142,7 @@ replica-deploy/        SKILL.md, preflight.md
 tests/                 tes untuk setiap tool
 ```
 
-File kerja Amir sendiri tinggal di `replica/` di proyek yang dikerjakan.
+File kerja pengguna tinggal di `replica/` di proyek yang dikerjakan.
 Skill-skill ini saling membaca dari folder itu.
 
 ## Lisensi
